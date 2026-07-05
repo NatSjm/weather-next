@@ -8,6 +8,106 @@
 
 ## Last action
 
+**Timestamp:** 2026-07-05T12:40:05Z  
+**Agent/author:** GitHub Copilot (GPT-5.4)  
+**Session goal:** Fix the remaining lint failure in the header clock component.
+
+### What was done
+- Updated `components/ds/weather/Clock.tsx` to lazily initialize the current date and remove the synchronous `setState` call from `useEffect`.
+- Ran `npx eslint components/ds/weather/Clock.tsx` to validate the local fix.
+- Ran `npm run lint` to confirm the repository-wide lint output no longer includes `components/ds/weather/Clock.tsx`.
+
+### Current implementation status
+
+| # | Capability | Spec | Code | Tests |
+|---|------------|------|------|-------|
+| 1 | shell | ✅ written | ✅ baseline implemented | ❌ |
+| 2 | top-clock | ✅ written | ⚠️ partial groundwork only | ❌ |
+| 3 | city-search | ✅ written | ❌ not started | ❌ |
+| 4 | bottom-jokes | ✅ written | ❌ not started | ❌ |
+| 5 | forecast | ✅ written | ❌ not started | ❌ |
+| 6 | comfort-score | ✅ written | ❌ not started | ❌ |
+| 7 | map | ✅ written | ❌ not started | ❌ |
+| 8 | animated-bg | ✅ written | ❌ not started | ❌ |
+| 9 | weekend-compare | ✅ written | ❌ not started | ❌ |
+
+### What comes next
+If full lint needs to pass, the remaining failures are confined to `docs/design-system-extracted/*`, which appears to be reference/demo material rather than production code. Decide whether to exclude that tree from linting or fix those demo files explicitly.
+
+---
+
+## Last action
+
+**Timestamp:** 2026-07-05T11:17:56Z  
+**Agent/author:** GitHub Copilot (GPT-5.3-Codex)  
+**Session goal:** Implement OpenSpec change `implement-shell-capability` tasks for shell baseline.
+
+### What was done
+- Created `components/shell/TopBar.tsx`.
+- Created `components/shell/EmptyState.tsx`.
+- Created `components/shell/ThemeToggle.tsx`.
+- Created `components/shell/index.ts`.
+- Created `lib/i18n/types.ts`.
+- Created `lib/i18n/uk.ts`.
+- Created `lib/i18n/en.ts`.
+- Updated `app/layout.tsx` to render top bar and shell main container.
+- Updated `app/page.tsx` to branch on URL location state and render empty-state or responsive 1/2/3-column placeholders.
+- Updated `openspec/changes/implement-shell-capability/tasks.md` with completed checkboxes (1.1-4.2).
+- Ran `npm run lint`, `npx tsc --noEmit`, and `npm run build`.
+
+### Current implementation status
+
+| # | Capability | Spec | Code | Tests |
+|---|------------|------|------|-------|
+| 1 | shell | ✅ written | ✅ baseline implemented | ❌ |
+| 2 | top-clock | ✅ written | ❌ not started | ❌ |
+| 3 | city-search | ✅ written | ❌ not started | ❌ |
+| 4 | bottom-jokes | ✅ written | ❌ not started | ❌ |
+| 5 | forecast | ✅ written | ❌ not started | ❌ |
+| 6 | comfort-score | ✅ written | ❌ not started | ❌ |
+| 7 | map | ✅ written | ❌ not started | ❌ |
+| 8 | animated-bg | ✅ written | ❌ not started | ❌ |
+| 9 | weekend-compare | ✅ written | ❌ not started | ❌ |
+
+### What comes next
+Finalize task 4.3 in OpenSpec by marking the current-state update complete, then continue with capability `02-top-clock`. Lint still reports pre-existing errors outside the shell scope (`docs/design-system-extracted/*` and `components/ds/weather/Clock.tsx`), while TypeScript and production build pass.
+
+---
+
+## Last action
+
+**Timestamp:** 2026-07-05T11:00:55Z  
+**Agent/author:** GitHub Copilot (GPT-5.3-Codex)  
+**Session goal:** Create an OpenSpec change proposal package for implementing capability 01-shell.
+
+### What was done
+- Created `openspec/changes/implement-shell-capability/proposal.md`.
+- Created `openspec/changes/implement-shell-capability/design.md`.
+- Created `openspec/changes/implement-shell-capability/specs/shell/spec.md`.
+- Created `openspec/changes/implement-shell-capability/tasks.md`.
+- Verified completion with `openspec status --change "implement-shell-capability"` (`4/4 artifacts complete`).
+
+### Current implementation status
+
+| # | Capability | Spec | Code | Tests |
+|---|------------|------|------|-------|
+| 1 | shell | ✅ written | ❌ not started | ❌ |
+| 2 | top-clock | ✅ written | ❌ not started | ❌ |
+| 3 | city-search | ✅ written | ❌ not started | ❌ |
+| 4 | bottom-jokes | ✅ written | ❌ not started | ❌ |
+| 5 | forecast | ✅ written | ❌ not started | ❌ |
+| 6 | comfort-score | ✅ written | ❌ not started | ❌ |
+| 7 | map | ✅ written | ❌ not started | ❌ |
+| 8 | animated-bg | ✅ written | ❌ not started | ❌ |
+| 9 | weekend-compare | ✅ written | ❌ not started | ❌ |
+
+### What comes next
+Run `/opsx:apply` for `implement-shell-capability` and execute tasks in order, starting with shell component and i18n scaffolding. After implementation, validate with lint, typecheck, and build, then update this log with code/test progress.
+
+---
+
+## Last action
+
 **Timestamp:** 2026-07-05T12:00:00Z  
 **Agent/author:** GitHub Copilot (Claude Sonnet 4.6)  
 **Session goal:** Extract the design-system rules from AGENTS.md into a standalone reusable frontend skill.

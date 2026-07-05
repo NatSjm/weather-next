@@ -1,5 +1,9 @@
 ﻿import type { Metadata } from "next";
 import { Onest, JetBrains_Mono } from "next/font/google";
+
+import { TopBar } from "@/components/shell";
+import { uk } from "@/lib/i18n/uk";
+
 import "./globals.css";
 
 const onest = Onest({
@@ -30,8 +34,12 @@ export default function RootLayout({
     <html
       lang="uk"
       className={`${onest.variable} ${jetbrainsMono.variable} h-full`}
+      data-theme="light"
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <TopBar strings={uk} />
+        <main style={{ flex: 1, width: "100%" }}>{children}</main>
+      </body>
     </html>
   );
 }

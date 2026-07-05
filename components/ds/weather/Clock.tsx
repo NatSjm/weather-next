@@ -14,10 +14,9 @@ export interface ClockProps {
  * Updates every second in tabular mono so the width stays steady.
  */
 export function Clock({ timeZone, withIcon = true, withDate = false, style }: ClockProps) {
-  const [now, setNow] = useState<Date | null>(null);
+  const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
-    setNow(new Date());
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
@@ -30,8 +29,8 @@ export function Clock({ timeZone, withIcon = true, withDate = false, style }: Cl
     weekday: "short", day: "numeric", month: "short", ...tzOpts,
   });
 
-  const time = now ? timeFmt.format(now) : "--:--:--";
-  const date = now ? dateFmt.format(now) : "";
+  const time = timeFmt.format(now);
+  const date = dateFmt.format(now);
 
   return (
     <span

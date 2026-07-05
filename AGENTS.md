@@ -48,3 +48,27 @@ Before writing **any** code, read the following documents in order:
 - Never delete or rewrite old log entries — this is an append-only audit trail.
 - If the session ends abnormally (build error, test failure), record the failure state and the last known good state in the log.
 <!-- END:current-state-rules -->
+
+
+---
+
+<!-- BEGIN:openspec-rules -->
+# OpenSpec workflow — change management
+
+This project uses **openspec** to manage planned changes. All feature work flows through `openspec/changes/`.
+
+## Directories
+
+- `openspec/changes/<name>/` — active change: `proposal.md`, `design.md`, `specs/`, `tasks.md`
+- `openspec/changes/archive/YYYY-MM-DD-<name>/` — completed changes (read-only history)
+- `openspec/specs/<capability>/spec.md` — canonical machine-readable specs, synced from delta specs on archive
+
+## Rules
+
+- Before starting implementation, run `openspec status --change "<name>" --json` to verify artifact completion and understand scope.
+- Never edit files inside `openspec/changes/archive/` — archives are immutable.
+- Delta specs live at `openspec/changes/<name>/specs/<capability>/spec.md`. They are synced to `openspec/specs/<capability>/spec.md` when a change is archived.
+- `openspec/specs/` is the source of truth for machine-readable capability specs after a change is archived. `docs/specs/` remains the human-readable source.
+- Use the `/opsx:archive` prompt (`.github/prompts/opsx-archive.prompt.md`) to archive a completed change — do not move change directories manually.
+- Use the `/opsx:propose` and `/opsx:apply` prompts to create and implement new changes.
+<!-- END:openspec-rules -->
